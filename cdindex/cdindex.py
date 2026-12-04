@@ -323,6 +323,8 @@ class Graph:
     """
     if isinstance(t_delta, (int)) is False:
       raise ValueError("Time delta (t_delta) must be an integer or long")
+    if not -2**63 <= self.timestamp(name) + t_delta < 2**63:
+      raise ValueError("Time delta (t_delta) is too large for the vertex timestamp")
     result = _cdindex.cdindex(self._graph,
                               self._vertex_name_crosswalk[name],
                               t_delta)
@@ -351,6 +353,8 @@ class Graph:
     """
     if isinstance(t_delta, (int)) is False:
       raise ValueError("Time delta (t_delta) must be an integer or long")
+    if not -2**63 <= self.timestamp(name) + t_delta < 2**63:
+      raise ValueError("Time delta (t_delta) is too large for the vertex timestamp")
     
     result = _cdindex.mcdindex(self._graph,
                                self._vertex_name_crosswalk[name],
@@ -380,6 +384,8 @@ class Graph:
     """
     if isinstance(t_delta, (int)) is False:
       raise ValueError("Time delta (t_delta) must be an integer or long")
+    if not -2**63 <= self.timestamp(name) + t_delta < 2**63:
+      raise ValueError("Time delta (t_delta) is too large for the vertex timestamp")
     return _cdindex.iindex(self._graph,
                              self._vertex_name_crosswalk[name],
                              t_delta)
